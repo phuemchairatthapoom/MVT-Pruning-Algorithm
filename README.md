@@ -37,3 +37,26 @@ To overcome this limitation, we introduce **MVT-Pruning**, a framework that esta
 │
 ├── data/                                # Output CSV files (Raw Data & Summary)
 └── README.md
+
+## Execution Workflow
+Step 1: Run Simulation Benchmarks
+Execute the simulation scripts to generate raw iteration datasets and summary statistics under data/:
+# Run MVT-Pruning simulations
+Rscript scripts/simulation/ZTPDecomposeSimulation.R
+Rscript scripts/simulation/GammaDecomposeSimulation.R
+
+# Run Kernel-Smoothed benchmark simulations
+Rscript scripts/simulation/KernelSmoothZTPSimulation.R
+Rscript scripts/simulation/KernelSmoothGammaSimulation.R
+
+Step 2: Generate Figures
+Run the plotting scripts to produce publication-ready EPS figures:
+# Generate MVT-Pruning profile plots
+Rscript scripts/plotting/ZTPTimeReductionPruningplot.R
+Rscript scripts/plotting/GammaTimeReductionPruningplot.R
+
+# Generate Method Comparison plots (MVT vs. Kernel-Smoothed)
+Rscript scripts/plotting/ZTPcompareKernelplot.R
+Rscript scripts/plotting/GammacompareKernelplot.R
+
+
