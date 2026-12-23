@@ -32,8 +32,8 @@ To overcome this limitation, we introduce **MVT-Pruning**, a framework that esta
 │   └── plotting/                        # Data visualization and figure generation
 │       ├── ZTPTimeReductionPruningplot.R   # Plot Time Reduction & Pruning Rate for ZTP
 │       ├── GammaTimeReductionPruningplot.R # Plot Time Reduction & Pruning Rate for Gamma
-│       ├── ZTPcompareKernelplot.R          # Plot MVT vs Kernel comparison for ZTP
-│       └── GammacompareKernelplot.R        # Plot MVT vs Kernel comparison for Gamma
+│       ├── ZTPcompareKernelplotECDF.R          # Plot MVT vs Kernel comparison for ZTP
+│       └── GammacompareKernelplotECDF.R        # Plot MVT vs Kernel comparison for Gamma
 │
 ├── data/                                # Output CSV files (Raw Data & Summary)
 └── README.md
