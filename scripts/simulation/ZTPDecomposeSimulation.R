@@ -164,10 +164,11 @@ calc_stats <- function(vec) {
 base_seed <- 12345
 set.seed(base_seed)
 
-n_sample <- 100
+n1_sample <- 100
+n2_sample <- 100
 B_perm <- 10000   
 N_sim <- 1000    
-lambda2_fixed <- 2
+lambda2_fixed <- 4
 lambda1_seq <- seq(0.2, 6.0, by = 0.2)
 
 no_cores <- detectCores() - 1  
@@ -176,7 +177,7 @@ registerDoParallel(cl)
 
 cat("============================================\n")
 cat("Starting Parallel Simulation on", no_cores, "cores\n")
-cat("Parameters: n =", n_sample, ", B =", B_perm, ", N_sim =", N_sim, "\n")
+cat("Parameters: n =", n1_sample, n2_sample, ", B_total =", B_perm_total, ", N_sim =", N_sim, "\n")
 cat("Base Master Seed:", base_seed, "\n")
 cat("============================================\n")
 
@@ -200,8 +201,8 @@ for (l1 in lambda1_seq) {
     set.seed(iter_seed)
     
     # 2. Generate Random Samples
-    d1 <- rztpois(n_sample, lambda = l1)
-    d2 <- rztpois(n_sample, lambda = lambda2_fixed)
+    d1 <- rztpois(n1_sample, lambda = l1)
+    d2 <- rztpois(n2_sample, lambda = lambda2_fixed)
     
     # 3. Dedicated Seed for Paired Permutation Resampling
     perm_seed <- iter_seed + 99999

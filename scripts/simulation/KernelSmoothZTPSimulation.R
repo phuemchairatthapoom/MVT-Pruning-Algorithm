@@ -105,11 +105,12 @@ calc_stats <- function(vec) {
 base_seed <- 12345
 set.seed(base_seed)
 
-n_sample      <- 100
-B_perm_total  <- 10000   # ตั้งให้ตรงกับไฟล์ต้นฉบับ (หรือเปลี่ยนเป็น 50000 ตามต้องการ)
-prop_sub_val  <- 0.5     # สัดส่วน subsample (เช่น 0.1 = 10% ของ B_perm_total)
+n1_sample      <- 100
+n2_sample      <- 100
+B_perm_total  <- 10000
+prop_sub_val  <- 0.5
 N_sim         <- 1000     
-lambda2_fixed <- 2
+lambda2_fixed <- 4
 lambda1_seq   <- seq(0.2, 6.0, by = 0.2)
 
 no_cores <- detectCores() - 1  
@@ -118,7 +119,7 @@ registerDoParallel(cl)
 
 cat("============================================\n")
 cat("Starting Parallel Simulation (Kernel-Smoothed Only) on", no_cores, "cores\n")
-cat("Parameters: n =", n_sample, ", B_total =", B_perm_total, ", prop_sub =", prop_sub_val, ", N_sim =", N_sim, "\n")
+cat("Parameters: n =", n1_sample, n2_sample, ", B_total =", B_perm_total, ", prop_sub =", prop_sub_val, ", N_sim =", N_sim, "\n")
 cat("Base Master Seed:", base_seed, "\n")
 cat("============================================\n")
 
@@ -142,8 +143,8 @@ for (l1 in lambda1_seq) {
     set.seed(iter_seed)
     
     # 2. Generate Random Samples (ได้ข้อมูล d1, d2 เหมือนไฟล์ต้นฉบับเป๊ะ)
-    d1 <- rztpois(n_sample, lambda = l1)
-    d2 <- rztpois(n_sample, lambda = lambda2_fixed)
+    d1 <- rztpois(n1_sample, lambda = l1)
+    d2 <- rztpois(n2_sample, lambda = lambda2_fixed)
     
     # 3. Dedicated Seed for Paired Permutation Resampling
     perm_seed <- iter_seed + 99999

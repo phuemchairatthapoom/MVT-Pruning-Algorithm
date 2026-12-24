@@ -168,10 +168,11 @@ calc_stats <- function(vec) {
 base_seed <- 12345
 set.seed(base_seed)
 
-n_sample <- 100
+n1_sample <- 100
+n2_sample <- 100
 B_perm <- 10000   
 N_sim <- 1000     
-shape2_fixed <- 2.0
+shape2_fixed <- 4.0
 rate_param <- 1.0
 shape1_seq <- seq(0.25, 6, by = 0.25)
 
@@ -181,7 +182,7 @@ registerDoParallel(cl)
 
 cat("============================================\n")
 cat("Starting Parallel Gamma Simulation on", no_cores, "cores\n")
-cat("Parameters: n =", n_sample, ", B =", B_perm, ", N_sim =", N_sim, "\n")
+cat("Parameters: n =", n1_sample, n2_sample, ", B_total =", B_perm_total, ", N_sim =", N_sim, "\n")
 cat("Base Master Seed:", base_seed, "\n")
 cat("============================================\n")
 
@@ -205,8 +206,8 @@ for (s1 in shape1_seq) {
     set.seed(iter_seed)
     
     # 2. Generate Random Gamma Samples
-    d1 <- rgamma(n_sample, shape = s1, rate = rate_param)
-    d2 <- rgamma(n_sample, shape = shape2_fixed, rate = rate_param)
+    d1 <- rgamma(n1_sample, shape = s1, rate = rate_param)
+    d2 <- rgamma(n2_sample, shape = shape2_fixed, rate = rate_param)
     
     # 3. Dedicated Seed for Paired Permutation Resampling
     perm_seed <- iter_seed + 99999
