@@ -9,8 +9,8 @@ This repository contains the official R implementation, simulation pipelines, an
 Permutation tests are non-parametric methods widely used for two-sample hypothesis testing. However, when the test statistic relies on parameters estimated via numerical maximum likelihood estimation (MLE), evaluating iterative solvers for every permuted sample creates a severe computational bottleneck. 
 
 To overcome this limitation, we introduce **MVT-Pruning**, a framework that establishes deterministic lower and upper bounds derived from the Mean Value Theorem (MVT). By evaluating sample mean differences against derivative bounds, MVT-Pruning identifies permutations that are guaranteed to be significant or non-significant, allowing unnecessary numerical optimization steps to be safely bypassed. The framework is demonstrated on:
-- **Zero-Truncated Poisson (ZTP) Distribution:** Utilizing global derivative bounds derived from the score function.
-- **Gamma Distribution (fixed scale):** Utilizing localized derivative bounds derived via an efficient order-statistic greedy search.
+- **Zero-Truncated Poisson (ZTP) Distribution** 
+- **Gamma Distribution (fixed scale)**
 
 **Key Highlight:** MVT-Pruning preserves **100% statistical exactness** ($p_{\text{MVT}} \equiv p_{\text{Std}}$) while achieving substantial reductions in execution time (up to 80% for ZTP and 40% for Gamma).
 
