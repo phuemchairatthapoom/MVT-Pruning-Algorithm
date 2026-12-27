@@ -12,7 +12,7 @@ To overcome this limitation, we introduce **MVT-Pruning**, a framework that esta
 - **Zero-Truncated Poisson (ZTP) Distribution** 
 - **Gamma Distribution (fixed scale)**
 
-**Key Highlight:** MVT-Pruning preserves **identical p-values when both tests use the same permutations and the same solver tolerance** ($p_{\text{MVT}} \equiv p_{\text{Std}}$) while achieving substantial reductions in execution time (up to 80% for ZTP and 40% for Gamma).
+**Key Highlight:** MVT-Pruning preserves **identical p-values when both tests use the same permutations and the same solver tolerance** ($p_{\text{MVT}} \equiv p_{\text{Std}}$) while achieving substantial reductions in execution time (up to 40%–75% for ZTP and 40% for Gamma).
 
 ## Code Availability and Responsibility
 
