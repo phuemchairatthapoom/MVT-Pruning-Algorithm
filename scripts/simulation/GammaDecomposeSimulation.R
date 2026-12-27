@@ -182,7 +182,7 @@ registerDoParallel(cl)
 
 cat("============================================\n")
 cat("Starting Parallel Gamma Simulation on", no_cores, "cores\n")
-cat("Parameters: n =", n1_sample, n2_sample, ", B_total =", B_perm_total, ", N_sim =", N_sim, "\n")
+cat("Parameters: n =", n1_sample, n2_sample, ", B_total =", B_perm, ", N_sim =", N_sim, "\n")
 cat("Base Master Seed:", base_seed, "\n")
 cat("============================================\n")
 
