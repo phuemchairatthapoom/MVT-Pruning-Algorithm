@@ -23,42 +23,65 @@ To overcome this limitation, we introduce **MVT-Pruning**, a framework that esta
 
 ```text
 ├── scripts/
-│   ├── simulation/                      # Simulation computation pipelines
-│   │   ├── ZTPDecomposeSimulation.R       # MVT-Pruning simulation for ZTP distribution
-│   │   ├── GammaDecomposeSimulation.R     # MVT-Pruning simulation for Gamma distribution
-│   │   ├── KernelSmoothZTPSimulation.R   # Kernel-Smoothed benchmark simulation for ZTP
-│   │   └── KernelSmoothGammaSimulation.R # Kernel-Smoothed benchmark simulation for Gamma
+│   ├── simulation/                         # Simulation computation pipelines
+│   │   ├── ZTPDecomposeSimulation.R          # MVT-Pruning simulation for ZTP distribution
+│   │   ├── GammaDecomposeSimulation.R        # MVT-Pruning simulation for Gamma distribution
+│   │   ├── KernelSmoothZTPSimulation.R      # Kernel-Smoothed benchmark simulation for ZTP
+│   │   └── KernelSmoothGammaSimulation.R    # Kernel-Smoothed benchmark simulation for Gamma
 │   │
-│   └── plotting/                        # Data visualization and figure generation
-│       ├── ZTPTimeReductionPruningplot.R   # Plot Time Reduction & Pruning Rate for ZTP
-│       ├── GammaTimeReductionPruningplot.R # Plot Time Reduction & Pruning Rate for Gamma
-│       ├── ZTPcompareKernelplotECDF.R          # Plot MVT vs Kernel comparison for ZTP
-│       └── GammacompareKernelplotECDF.R        # Plot MVT vs Kernel comparison for Gamma
+│   └── plotting/                           # Visualization & Statistical Validation Scripts
+│       ├──    ZTPTimeReductionPruningplot.R   # Plot Time Reduction (%) & Pruning Rate (%) for ZTP
+│       ├──    ZTPcompareKernelplot.R          # Scatter plot comparison of raw empirical p-values
+│       ├──    ZTPcompareKernelplotBoxplot.R   # Log-scale Boxplot comparison of absolute p-value errors
+│       ├──    ZTPPower.R                      # Compute and plot Empirical Power across Lambda1
+│       ├──    ZTPType1error.R                 # Evaluate Type I Error rates (alpha = 0.01, 0.05, 0.10)
+│       ├──    GammaTimeReductionPruningplot.R # Plot Time Reduction (%) & Pruning Rate (%) for Gamma
+│       ├──    GammacompareKernelplot.R        # Scatter plot comparison of raw empirical p-values
+│       ├──    GammacompareKernelplotBoxplot.R # Log-scale Boxplot comparison of absolute p-value errors    
+│       ├──    GammaPower.R                    # Compute and plot Empirical Power across Alpha1    
+│       └──    GammaType1error.R               # Evaluate Type I Error rates (alpha = 0.01, 0.05, 0.10)    
+│           
+│           
 │
-├── data/                                # Output CSV files (Raw Data & Summary)
+├── data/                                   # Raw simulation output CSV files & dataset summaries
 └── README.md
 ```
 
 # Execution Workflow
-Step 1: Run Simulation Benchmarks
+## Step 1: Run Simulation Benchmarks
 Execute the simulation scripts to generate raw iteration datasets and summary statistics under data/:
 
-### Run MVT-Pruning simulations
+#### Run MVT-Pruning simulations
 - Rscript scripts/simulation/ZTPDecomposeSimulation.R
 - Rscript scripts/simulation/GammaDecomposeSimulation.R
 
-### Run Kernel-Smoothed benchmark simulations
+#### Run Kernel-Smoothed benchmark simulations
 - Rscript scripts/simulation/KernelSmoothZTPSimulation.R 
 - Rscript scripts/simulation/KernelSmoothGammaSimulation.R
 
-Step 2: Generate Figures
-Run the plotting scripts to produce publication-ready EPS figures:
-### Generate MVT-Pruning profile plots
+## Step 2: Generate Figures
+Run the evaluation scripts to produce publication-ready figures, error boxplots, and power/Type I error statistical tables:
+### 1. ZTP Distribution Analysis
+#### Time Reduction and Pruning Rate Profiles
 - Rscript scripts/plotting/ZTPTimeReductionPruningplot.R
+
+#### Empirical P-Value Scatter Plot & Error Boxplot Comparison
+- Rscript scripts/plotting/ZTPcompareKernelplot.R
+- Rscript scripts/plotting/ZTPcompareKernelplotBoxplot.R
+
+#### Empirical Power and Type I Error Rate Calculations
+- Rscript scripts/plotting/ZTPPower.R
+- Rscript scripts/plotting/ZTPType1error.R
+
+### 2. Gamma Distribution Analysis
+#### Time Reduction and Pruning Rate Profiles
 - Rscript scripts/plotting/GammaTimeReductionPruningplot.R
 
-### Generate Method Comparison plots (MVT vs. Kernel-Smoothed)
-- Rscript scripts/plotting/ZTPcompareKernelplot.R
+#### Empirical P-Value Scatter Plot & Error Boxplot Comparison
 - Rscript scripts/plotting/GammacompareKernelplot.R
+- Rscript scripts/plotting/GammacompareKernelplotBoxplot.R
 
+#### Empirical Power and Type I Error Rate Calculations
+- Rscript scripts/plotting/GammaPower.R
+- Rscript scripts/plotting/GammaType1error.R
 
