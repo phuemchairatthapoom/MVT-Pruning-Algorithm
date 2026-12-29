@@ -13,7 +13,7 @@ To overcome this limitation, we introduce **MVT-Pruning**, a framework that esta
 - **Gamma distribution (shape parameter, unknown rate parameter):** the sign check only.
 - **Von Mises distribution (concentration parameter, unknown mean direction):** both steps, with derivative bounds computed for each permutation.
 
-**Key Highlight:** MVT-Pruning gives **identical p-values to the standard permutation test when both tests use the same permutations and the same solver tolerance** ($p_{\text{MVT}} = p_{\text{Std}}$). It reduces the computation time by about 40%–75% for ZTP, 34%–44% for Gamma, and 46%–56% for von Mises in our simulations.
+**Key Highlight:** MVT-Pruning gives **identical p-values to the standard permutation test when both tests use the same permutations and the same solver tolerance** ($p_{\text{MVT}} = p_{\text{Std}}$). It reduces the computation time by about 40%–75% for ZTP, 34%–44% for Gamma, and 46%–55% for von Mises in our simulations.
 
 ## Code Availability and Responsibility
 
