@@ -17,7 +17,7 @@ library(parallel)
 library(compiler)
 
 # ---------------- SETTINGS (edit here) ----------------------------------------
-QUICK_TEST <- TRUE      # change to FALSE for the full run
+QUICK_TEST <- F      # change to FALSE for the full run
 CFG <- list(
   N_sim   = if (QUICK_TEST) 10   else 1000,     # trials per setting
   B       = if (QUICK_TEST) 1000 else 10000,    # permutations per test
@@ -190,6 +190,7 @@ for (sz in CFG$sizes) for (k2 in as.numeric(names(CFG$kappa1))) for (k1 in CFG$k
 if (use_cluster) stopCluster(cl)
 
 # ---------------- SUMMARY AND TABLE ROWS --------------------------------------
+se <- function(x) sd(x, na.rm = TRUE) / sqrt(length(na.omit(x)))
 files <- list.files(CFG$out_dir, pattern = "^raw_.*csv$", full.names = TRUE)
 all <- do.call(rbind, lapply(files, read.csv))
 key <- interaction(all$n1, all$n2, all$Kappa2, all$Kappa1, drop = TRUE)
@@ -200,6 +201,8 @@ summ <- do.call(rbind, lapply(split(all, key), function(d) {
     Prune_Both = mean(d$Prune_Sign + d$Prune_Case1 + d$Prune_Case2),
     Time_Std = mean(d$Time_Std), Time_Sign = mean(d$Time_Sign), Time_Both = mean(d$Time_Both),
     Time_Kernel = mean(d$Time_Kernel), Time_Perm = mean(d$Time_Perm),
+    Time_Std_se = se(d$Time_Std), Time_Sign_se = se(d$Time_Sign), Time_Both_se = se(d$Time_Both),
+    Time_Kernel_se = se(d$Time_Kernel), Time_Perm_se = se(d$Time_Perm),
     TR_Sign = tr(d$Time_Sign), TR_Both = tr(d$Time_Both), TR_Kernel = tr(d$Time_Kernel),
     Ceiling = max(0, tr(d$Time_Perm)),
     Different_Sign = sum(d$P_Sign != d$P_Std), Different_Both = sum(d$P_Both != d$P_Std),
@@ -211,11 +214,20 @@ summ <- summ[order(match(paste(summ$n1, summ$n2), c("25 25", "100 100", "25 100"
 write.csv(summ, file.path(CFG$out_dir, "summary.csv"), row.names = FALSE)
 
 # Rows for Table 4 (performance, kappa2 = 2)
+ci_mult <- qt(0.975, df = 999)
+
 d <- summ[summ$Kappa2 == 2, ]
 lab <- sprintf("(%d, %d)", d$n1, d$n2); lab[duplicated(lab)] <- ""
-rows <- sprintf("%s & %.1f & %.2f\\%% & %.2f\\%% & %.2f & %.2f & %.2f & %.1f\\%% & %.1f\\%% & %.1f\\%% \\\\",
-  lab, d$Kappa1, d$Prune_Sign, d$Prune_Both, d$Time_Std, d$Time_Sign, d$Time_Both, d$TR_Sign, d$TR_Both, d$Ceiling)
+
+rows <- sprintf("%s & %.1f & %.2f\\%% & %.2f\\%% & $%.2f \\pm %.3f$ & $%.2f \\pm %.3f$ & $%.2f \\pm %.3f$ & %.1f\\%% & %.1f\\%% & %.1f\\%% \\\\",
+                lab, d$Kappa1, d$Prune_Sign, d$Prune_Both, 
+                d$Time_Std,  ci_mult * d$Time_Std_se,
+                d$Time_Sign, ci_mult * d$Time_Sign_se,
+                d$Time_Both, ci_mult * d$Time_Both_se,
+                d$TR_Sign, d$TR_Both, d$Ceiling)
+
 writeLines(rows, file.path(CFG$out_dir, "table4_rows.tex"))
+
 # Rows for Table 5: type I error (1%, 5%, 10%) for kappa = 2 and kappa = 4, then power (5%, kappa2 = 2)
 rej <- sapply(split(summ, factor(paste(summ$n1, summ$n2), unique(paste(summ$n1, summ$n2)))), function(d) {
   null <- d[d$Kappa1 == d$Kappa2, ]; alt <- d[d$Kappa2 == 2 & d$Kappa1 > 2, ]
